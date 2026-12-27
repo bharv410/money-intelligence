@@ -1,5 +1,5 @@
 const WEEK = 7 * 24 * 60 * 60 * 1000
-const directory = /(?:^|\.)(?:facebook\.com|instagram\.com|linktr\.ee|yelp\.com|tiktok\.com|twitter\.com|x\.com|google\.(?:com|[a-z]{2}|(?:co|com)\.[a-z]{2})|business\.site|nextdoor\.com)$/i
+const directory = /(?:^|\.)(?:facebook\.com|instagram\.com|linktr\.ee|yelp\.com|tiktok\.com|twitter\.com|x\.com|(?:google|tripadvisor)\.(?:com|[a-z]{2}|(?:co|com)\.[a-z]{2})|business\.site|nextdoor\.com)$/i
 /** @type {import("./index.d.ts").Issue[]} */
 const issuesByPriority = ["broken_booking_link", "broken_contact_link", "missing_contact_action"]
 

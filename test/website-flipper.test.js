@@ -51,6 +51,7 @@ test("unknown, absent and contradictory issues never justify a repair", () => {
 
 test("reject directories, local addresses, credentialed and malformed URLs", () => {
   for (const website of [
+    "https://www.tripadvisor.com/Restaurant_Review-example", "https://www.tripadvisor.co.uk/",
     "https://www.yelp.com./biz", "https://maps.google.co.uk/maps/place/example",
     "https://harbor.example/\u0000private", "https://harbor.example/\u0001private", "https://foo.internal", "https://127.0.0.1", "https://localhost",
     "https://x:password@harbor.example", "https:///harbor.example", "javascript:alert(1)", "https://a\\b.com"

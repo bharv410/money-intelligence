@@ -50,7 +50,8 @@ Use the time of the actual inspection for `checkedAt`. Supply a UTC ISO timestam
 
 - Use `confirmed_absent` or `no_site` only after confirming the business has no website. Omit the URL and issues. The preview offers a contact action.
 - Use `bad_site` with a website URL and a verified issue. A broken booking link takes priority over a broken contact link or missing contact action.
-- Use `unknown` for an incomplete check. Unknown issues, contradictory signals, stale observations, and directory listings are ineligible.
+- Use `unknown` for an incomplete check. Unknown issues, contradictory signals, and stale observations are ineligible.
+- Exclude directory listings before calling the package. The built-in filter covers Facebook, Instagram, Linktree, Yelp, TikTok, X, Google, Tripadvisor, Google Business sites, and Nextdoor. Check other listings yourself.
 
 `buildPreview` rechecks eligibility and returns an HTML string. Use a confirmed public HTTPS destination without a query string or fragment. The preview includes the supplied business name and destination. Keep the file private until reviewed. Following the link opens the supplied destination.
 

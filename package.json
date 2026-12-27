@@ -1,0 +1,35 @@
+{
+  "name": "@billiecashai/money-intelligence",
+  "version": "0.1.0",
+  "description": "Local Website Flipper decisions, private previews and buyer outcome tracking for Billie Cash AI.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bharv410/money-intelligence.git"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts"
+  ],
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "demo": "node examples/website-flipper.js",
+    "gate": "node scripts/gate.js"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

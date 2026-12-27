@@ -51,7 +51,8 @@ test("unknown, absent and contradictory issues never justify a repair", () => {
 
 test("reject directories, local addresses, credentialed and malformed URLs", () => {
   for (const website of [
-    "https://www.yelp.com./biz", "https://foo.internal", "https://127.0.0.1", "https://localhost",
+    "https://www.yelp.com./biz", "https://maps.google.co.uk/maps/place/example",
+    "https://harbor.example/\u0000private", "https://harbor.example/\u0001private", "https://foo.internal", "https://127.0.0.1", "https://localhost",
     "https://x:password@harbor.example", "https:///harbor.example", "javascript:alert(1)", "https://a\\b.com"
   ]) {
     assert.equal(findOpportunity({ ...site, website }, now).reason, "unsupported_site")
@@ -66,7 +67,8 @@ test("preview escapes text and includes only the chosen destination", () => {
   assert.match(html, /&lt;script&gt;&quot;A&amp;B&quot;&lt;\/script&gt;/)
   assert.match(html, /href="https:\/\/harbor.example\/a&amp;b">Book an appointment</)
   assert.doesNotMatch(html, /private-marker|<script|<img|<form|<iframe/)
-  for (const actionUrl of ["http://harbor.example", preview.actionUrl + "?token=demo", preview.actionUrl + "#private"]) {
+  for (const actionUrl of ["http://harbor.example", preview.actionUrl + "?", preview.actionUrl + "#",
+    preview.actionUrl + "?token=demo", preview.actionUrl + "#private"]) {
     assert.throws(() => buildPreview(site, { ...preview, actionUrl }, now))
   }
 })

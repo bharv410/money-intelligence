@@ -1,11 +1,11 @@
 const WEEK = 7 * 24 * 60 * 60 * 1000
-const directory = /(?:^|\.)(?:facebook\.com|instagram\.com|linktr\.ee|yelp\.com|tiktok\.com|twitter\.com|x\.com|google\.com|business\.site|nextdoor\.com)$/i
+const directory = /(?:^|\.)(?:facebook\.com|instagram\.com|linktr\.ee|yelp\.com|tiktok\.com|twitter\.com|x\.com|google\.(?:com|[a-z]{2}|(?:co|com)\.[a-z]{2})|business\.site|nextdoor\.com)$/i
 /** @type {import("./index.d.ts").Issue[]} */
 const issuesByPriority = ["broken_booking_link", "broken_contact_link", "missing_contact_action"]
 
 /** @param {unknown} value */
 function parseWebsite(value) {
-  if (typeof value !== "string" || !/^https?:\/\/[^/]/i.test(value) || /[\s\\]/.test(value)) return null
+  if (typeof value !== "string" || !/^https?:\/\/[^/]/i.test(value) || /[\s\\\x00-\x1f\x7f]/.test(value)) return null
   let url
   try {
     url = new URL(value)
@@ -65,7 +65,7 @@ export function buildPreview(observation, preview, now = new Date()) {
     throw new TypeError("Invalid business name")
   }
   const destination = parseWebsite(preview.actionUrl)
-  if (!destination || destination.protocol !== "https:" || destination.search || destination.hash) {
+  if (!destination || destination.protocol !== "https:" || /[?#]/.test(preview.actionUrl)) {
     throw new TypeError("Use a clean HTTPS action URL")
   }
   const label = decision.action === "book" ? "Book an appointment" : "Contact us"
